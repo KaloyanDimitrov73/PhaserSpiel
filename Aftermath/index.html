@@ -1,13 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Aftermath</title>
-    <link rel="icon" href="favicon.ico">
-    <script src="phaser.js"></script>
-    <script src="game.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b14">
+  <meta name="description" content="Aftermath — a 2D pixel-art zombie apocalypse platform shooter built with Phaser 3.">
+  <title>Aftermath</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Silkscreen';
+      font-weight: 400;
+      font-display: block;
+      src: url('fonts/silkscreen-latin-400-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Silkscreen';
+      font-weight: 700;
+      font-display: block;
+      src: url('fonts/silkscreen-latin-700-normal.woff2') format('woff2');
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0d0b14;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #game {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #game canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      outline: none;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #8a8199;
+      font: 700 16px 'Silkscreen', monospace;
+      letter-spacing: 2px;
+    }
+    noscript {
+      color: #e8e1f0;
+      font: 16px sans-serif;
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+  </style>
 </head>
 <body>
-    <div id="game"></div>
+  <div id="loading">LOADING…</div>
+  <div id="game"></div>
+  <noscript>Aftermath needs JavaScript to run.</noscript>
+
+  <script src="lib/phaser.min.js"></script>
+  <script src="src/util.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/scenes/boot.js"></script>
+  <script src="src/scenes/menu.js"></script>
+  <script src="src/scenes/game.js"></script>
+  <script src="src/scenes/hud.js"></script>
+  <script src="src/scenes/shop.js"></script>
+  <script src="src/scenes/end.js"></script>
+  <script src="src/main.js"></script>
 </body>
 </html>
